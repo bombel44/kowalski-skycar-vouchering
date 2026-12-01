@@ -1,0 +1,16 @@
+-- One-time bootstrap for the first admin account.
+--
+-- There is no public sign-up and no UI feature can create the very first
+-- user, so this seed exists to insert exactly one admin row directly.
+--
+-- Steps:
+--   1. Generate a bcrypt hash for your chosen admin password:
+--        php -r "echo password_hash('your-chosen-password', PASSWORD_DEFAULT) . PHP_EOL;"
+--   2. Copy this file to migrations/0003_seed_admin.sql (that real filename
+--      is gitignored — the hash must never be committed).
+--   3. Paste the generated hash in place of <PASTE_HASH_HERE> below.
+--   4. Run it once against the target database.
+--   5. Optionally delete the local migrations/0003_seed_admin.sql afterwards.
+
+INSERT INTO users (username, password_hash, role, active)
+VALUES ('admin', '<PASTE_HASH_HERE>', 'admin', 1);

@@ -3,6 +3,7 @@ config.php
 .env
 .env.*
 *.local.php
+migrations/0003_seed_admin.sql
 
 # PHP dependencies & local caches (if you add PHPUnit or Composer later)
 /vendor/
