@@ -6,7 +6,7 @@ function json_response(array $data, int $status = 200): void
 {
     header('Content-Type: application/json');
     http_response_code($status);
-    echo json_encode($data);
+    echo json_encode($data, empty($data) ? JSON_FORCE_OBJECT : 0);
     exit;
 }
 

@@ -363,22 +363,22 @@ Greenfield — no existing data to migrate. Migrations are numbered SQL files ap
 
 #### Automated
 
-- [x] 2.1 `php -l` passes on all four helper files
+- [x] 2.1 `php -l` passes on all four helper files — fdbef51
 
 #### Manual
 
-- [x] 2.2 Rate-history insert semantics verified against a test user (two rows, not one overwrite)
+- [x] 2.2 Rate-history insert semantics verified against a test user (two rows, not one overwrite) — fdbef51
 
 ### Phase 3: Auth endpoints
 
 #### Automated
 
-- [ ] 3.1 `php -l` passes on login/logout/me endpoints
-- [ ] 3.2 curl sequence against `php -S` confirms login → me → logout → me (401) cycle
+- [x] 3.1 `php -l` passes on login/logout/me endpoints
+- [x] 3.2 curl sequence against `php -S` confirms login → me → logout → me (401) cycle
 
 #### Manual
 
-- [ ] 3.3 Manual login/logout confirms session cookie and role reflected correctly
+- [x] 3.3 Manual login/logout confirms session cookie and role reflected correctly
 
 ### Phase 4: Employee management endpoints
 
