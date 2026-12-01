@@ -351,23 +351,23 @@ Greenfield — no existing data to migrate. Migrations are numbered SQL files ap
 
 #### Automated
 
-- [x] 1.1 Migration SQL applies cleanly against local MySQL 8.0
-- [x] 1.2 Real seed file is git-ignored
+- [x] 1.1 Migration SQL applies cleanly against local MySQL 8.0 — eccfe98
+- [x] 1.2 Real seed file is git-ignored — eccfe98
 
 #### Manual
 
-- [x] 1.3 `DESCRIBE` confirms table structure matches intent
-- [x] 1.4 Seeded admin row exists after running the seed script once
+- [x] 1.3 `DESCRIBE` confirms table structure matches intent — eccfe98
+- [x] 1.4 Seeded admin row exists after running the seed script once — eccfe98
 
 ### Phase 2: Shared PHP helpers
 
 #### Automated
 
-- [ ] 2.1 `php -l` passes on all four helper files
+- [x] 2.1 `php -l` passes on all four helper files
 
 #### Manual
 
-- [ ] 2.2 Rate-history insert semantics verified against a test user (two rows, not one overwrite)
+- [x] 2.2 Rate-history insert semantics verified against a test user (two rows, not one overwrite)
 
 ### Phase 3: Auth endpoints
 
