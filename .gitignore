@@ -1,0 +1,34 @@
+# Application secrets & local database config (critical for home.pl / local MySQL)
+config.php
+.env
+.env.*
+*.local.php
+
+# PHP dependencies & local caches (if you add PHPUnit or Composer later)
+/vendor/
+composer.phar
+.phpunit.result.cache
+
+# Node / Playwright test artifacts (if used in Module 3)
+/node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+
+# IntelliJ IDEA & JetBrains local workspace files
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Claude Code local/personal settings (keep .claude/skills/ tracked!)
+.claude/settings.local.json
+.claude/projects/
+
+# OS & editor temporary files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
