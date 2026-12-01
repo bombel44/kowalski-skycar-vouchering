@@ -384,21 +384,21 @@ Greenfield — no existing data to migrate. Migrations are numbered SQL files ap
 
 #### Automated
 
-- [x] 4.1 `php -l` passes on employees/employee endpoints
-- [x] 4.2 curl sequence confirms FR-012 isolation: own id 200, other id 403
+- [x] 4.1 `php -l` passes on employees/employee endpoints — c8cf986
+- [x] 4.2 curl sequence confirms FR-012 isolation: own id 200, other id 403 — c8cf986
 
 #### Manual
 
-- [x] 4.3 Deactivated employee's login attempt returns 401
-- [x] 4.4 Two rate updates produce two history rows; current rate reflects the latest
+- [x] 4.3 Deactivated employee's login attempt returns 401 — c8cf986
+- [x] 4.4 Two rate updates produce two history rows; current rate reflects the latest — c8cf986
 
 ### Phase 5: Frontend
 
 #### Manual
 
-- [ ] 5.1 Login redirects correctly by role; admin table renders
-- [ ] 5.2 New employee created via UI appears correctly in the table
-- [ ] 5.3 Deactivation reflected in UI and blocks login
-- [ ] 5.4 Employee view shows only own data, no path to another employee's data
-- [ ] 5.5 Rate updates reflected correctly in employee's own view
-- [ ] 5.6 Login and employee profile usable at ~375px viewport width
+- [x] 5.1 Login redirects correctly by role; admin table renders
+- [x] 5.2 New employee created via UI appears correctly in the table
+- [x] 5.3 Deactivation reflected in UI and blocks login
+- [x] 5.4 Employee view shows only own data, no path to another employee's data
+- [x] 5.5 Rate updates reflected correctly in employee's own view
+- [x] 5.6 Login and employee profile usable at ~375px viewport width

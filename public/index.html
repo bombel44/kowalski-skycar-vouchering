@@ -3,13 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kowalski Skycar Vouchering</title>
+  <title>Kowalski Skycar Vouchering — Login</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <main>
     <h1>Kowalski Skycar Vouchering</h1>
-    <p>Scaffold placeholder — login, Start/Stop tracking, and payroll views are not implemented yet.</p>
+    <section class="card">
+      <form id="login-form">
+        <label>
+          Username
+          <input type="text" id="username" name="username" autocomplete="username" required>
+        </label>
+        <label>
+          Password
+          <input type="password" id="password" name="password" autocomplete="current-password" required>
+        </label>
+        <p class="error" id="login-error" hidden></p>
+        <button type="submit">Log in</button>
+      </form>
+    </section>
   </main>
   <script type="module" src="js/app.js"></script>
 </body>
