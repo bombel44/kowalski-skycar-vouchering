@@ -373,24 +373,24 @@ Greenfield — no existing data to migrate. Migrations are numbered SQL files ap
 
 #### Automated
 
-- [x] 3.1 `php -l` passes on login/logout/me endpoints
-- [x] 3.2 curl sequence against `php -S` confirms login → me → logout → me (401) cycle
+- [x] 3.1 `php -l` passes on login/logout/me endpoints — e794afd
+- [x] 3.2 curl sequence against `php -S` confirms login → me → logout → me (401) cycle — e794afd
 
 #### Manual
 
-- [x] 3.3 Manual login/logout confirms session cookie and role reflected correctly
+- [x] 3.3 Manual login/logout confirms session cookie and role reflected correctly — e794afd
 
 ### Phase 4: Employee management endpoints
 
 #### Automated
 
-- [ ] 4.1 `php -l` passes on employees/employee endpoints
-- [ ] 4.2 curl sequence confirms FR-012 isolation: own id 200, other id 403
+- [x] 4.1 `php -l` passes on employees/employee endpoints
+- [x] 4.2 curl sequence confirms FR-012 isolation: own id 200, other id 403
 
 #### Manual
 
-- [ ] 4.3 Deactivated employee's login attempt returns 401
-- [ ] 4.4 Two rate updates produce two history rows; current rate reflects the latest
+- [x] 4.3 Deactivated employee's login attempt returns 401
+- [x] 4.4 Two rate updates produce two history rows; current rate reflects the latest
 
 ### Phase 5: Frontend
 
