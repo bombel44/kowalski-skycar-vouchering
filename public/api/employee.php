@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         json_response(['error' => 'id must be a positive integer'], 400);
     }
 
-    if ($caller['role'] !== 'admin' && $caller['id'] !== $id) {
+    if (!can_view_employee($caller, $id)) {
         json_response(['error' => 'forbidden'], 403);
     }
 

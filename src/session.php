@@ -41,3 +41,8 @@ function require_role(string $role): array
 
     return $user;
 }
+
+function can_view_employee(array $caller, int $targetId): bool
+{
+    return $caller['role'] === 'admin' || $caller['id'] === $targetId;
+}

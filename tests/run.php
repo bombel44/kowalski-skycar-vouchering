@@ -7,6 +7,7 @@
 require __DIR__ . '/../src/db.php';
 require __DIR__ . '/../src/auth.php';
 require __DIR__ . '/../src/sessions.php';
+require __DIR__ . '/../src/session.php';
 require __DIR__ . '/support.php';
 
 $testFiles = glob(__DIR__ . '/Integration/*.php');

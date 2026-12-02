@@ -22,9 +22,60 @@ jobs:
       - name: php -l on every source file
         run: find src public tests -name '*.php' -print0 | xargs -0 -n1 php -l
 
+  test:
+    name: Run test suite
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: kowalski_skycar_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_mysql
+
+      - name: Run migrations
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -u root -proot kowalski_skycar_test < migrations/0001_create_users.sql
+          mysql -h 127.0.0.1 -P 3306 -u root -proot kowalski_skycar_test < migrations/0002_create_employee_rates.sql
+          mysql -h 127.0.0.1 -P 3306 -u root -proot kowalski_skycar_test < migrations/0004_create_work_sessions.sql
+
+      # config.php is gitignored and never committed — the test job writes
+      # its own throwaway copy pointed at the service container above.
+      - name: Write test config.php
+        run: |
+          cat > config.php <<'PHP'
+          <?php
+          return [
+              'db' => [
+                  'host' => '127.0.0.1',
+                  'port' => 3306,
+                  'name' => 'kowalski_skycar_test',
+                  'user' => 'root',
+                  'password' => 'root',
+                  'charset' => 'utf8mb4',
+              ],
+          ];
+          PHP
+
+      - name: Run test suite
+        run: php tests/run.php
+
   deploy:
     name: FTP deploy
-    needs: lint
+    needs: [lint, test]
     runs-on: ubuntu-latest
     environment: production
     steps:
