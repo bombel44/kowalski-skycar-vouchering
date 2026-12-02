@@ -267,8 +267,8 @@ None — no schema changes. This plan only adds read logic over `work_sessions` 
 
 #### Manual
 
-- [x] 3.1 Payroll overview reachable from the Employees page and shows every employee including inactive ones
-- [x] 3.2 Clicking an employee row shows their current-month daily log
-- [x] 3.3 Clocking in and reloading shows today's figures grow consistently between admin and employee views
-- [x] 3.4 A mid-month rate change is reflected correctly in the daily log after reload
-- [x] 3.5 Usable at ~375px viewport width
+- [x] 3.1 Payroll overview reachable from the Employees page and shows every employee including inactive ones — 4a29587
+- [x] 3.2 Clicking an employee row shows their current-month daily log — 4a29587
+- [x] 3.3 Clocking in and reloading shows today's figures grow consistently between admin and employee views — 4a29587
+- [x] 3.4 A mid-month rate change is reflected correctly in the daily log after reload — 4a29587
+- [x] 3.5 Usable at ~375px viewport width — 4a29587

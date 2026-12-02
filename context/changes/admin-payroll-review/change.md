@@ -1,7 +1,7 @@
 ---
 change_id: admin-payroll-review
 title: Admin payroll review
-status: implementing
+status: implemented
 created: 2026-12-02
 updated: 2026-12-02
 archived_at: null
