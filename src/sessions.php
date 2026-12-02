@@ -6,7 +6,8 @@
 function active_session(PDO $pdo, int $userId): ?array
 {
     $stmt = $pdo->prepare(
-        'SELECT * FROM work_sessions WHERE user_id = ? AND ended_at IS NULL'
+        'SELECT *, UNIX_TIMESTAMP(started_at) AS started_at_unix
+         FROM work_sessions WHERE user_id = ? AND ended_at IS NULL'
     );
     $stmt->execute([$userId]);
     $session = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -84,7 +85,10 @@ function period_hours_and_earnings(
 
     if ($activeSession !== null) {
         $now = time();
-        $activeStart = strtotime($activeSession['started_at']);
+        // started_at is a MySQL-local DATETIME string; strtotime() would
+        // misinterpret it under PHP's own timezone, so MySQL converts it
+        // to a true Unix epoch itself via UNIX_TIMESTAMP() at query time.
+        $activeStart = (int) $activeSession['started_at_unix'];
         $startTs = strtotime($start);
         $endTs = strtotime($end);
 
