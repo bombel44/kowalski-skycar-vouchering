@@ -1,10 +1,10 @@
 ---
 change_id: auth-and-users
 title: Auth and users
-status: impl_reviewed
+status: archived
 created: 2026-12-01
-updated: 2026-12-01
-archived_at: null
+updated: 2026-12-02
+archived_at: 2026-12-02T01:09:41Z
 ---
 
 ## Notes
