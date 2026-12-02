@@ -247,19 +247,19 @@ Additive only — a new table, no changes to existing tables. No existing data t
 
 #### Automated
 
-- [x] 3.1 `php -l` passes on clock-in.php, clock-out.php, employee.php
-- [x] 3.2 curl sequence confirms clock-in (201) → double clock-in (409) → employee.php reflects clocked_in_since/hours_today → clock-out (200) → double clock-out (200 no-op) → employee.php reflects cleared state
+- [x] 3.1 `php -l` passes on clock-in.php, clock-out.php, employee.php — 30ea289
+- [x] 3.2 curl sequence confirms clock-in (201) → double clock-in (409) → employee.php reflects clocked_in_since/hours_today → clock-out (200) → double clock-out (200 no-op) → employee.php reflects cleared state — 30ea289
 
 #### Manual
 
-- [x] 3.3 earnings_today equals hours_today * current_hourly_rate via the same curl sequence
+- [x] 3.3 earnings_today equals hours_today * current_hourly_rate via the same curl sequence — 30ea289
 
 ### Phase 4: Frontend
 
 #### Manual
 
-- [ ] 4.1 Start button shown when not clocked in
-- [ ] 4.2 Clicking Start swaps to Stop and shows clocked-in-since time
-- [ ] 4.3 Clicking Stop swaps back to Start and updates hours/earnings without reload
-- [ ] 4.4 Reloading while clocked in preserves Stop button and correct clocked-in-since time
-- [ ] 4.5 Usable at ~375px viewport width
+- [x] 4.1 Start button shown when not clocked in
+- [x] 4.2 Clicking Start swaps to Stop and shows clocked-in-since time
+- [x] 4.3 Clicking Stop swaps back to Start and updates hours/earnings without reload
+- [x] 4.4 Reloading while clocked in preserves Stop button and correct clocked-in-since time
+- [x] 4.5 Usable at ~375px viewport width

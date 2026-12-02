@@ -22,12 +22,40 @@ async function loadProfile(id) {
 
   document.getElementById('profile-username').textContent = profile.username;
   document.getElementById('profile-rate').textContent = profile.current_hourly_rate ?? '—';
+  document.getElementById('hours-today').textContent = profile.hours_today.toFixed(2);
+  document.getElementById('earnings-today').textContent = profile.earnings_today ?? '—';
+
+  const clockedInSinceEl = document.getElementById('clocked-in-since');
+  const startBtn = document.getElementById('start-btn');
+  const stopBtn = document.getElementById('stop-btn');
+
+  if (profile.clocked_in_since) {
+    clockedInSinceEl.textContent = `Clocked in since ${profile.clocked_in_since}`;
+    startBtn.hidden = true;
+    stopBtn.hidden = false;
+  } else {
+    clockedInSinceEl.textContent = '';
+    startBtn.hidden = false;
+    stopBtn.hidden = true;
+  }
 }
 
 function initLogout() {
   document.getElementById('logout-btn').addEventListener('click', async () => {
     await fetch('/api/logout.php', { method: 'POST' });
     window.location.href = '/';
+  });
+}
+
+function initClockControls(id) {
+  document.getElementById('start-btn').addEventListener('click', async () => {
+    await fetch('/api/clock-in.php', { method: 'POST' });
+    await loadProfile(id);
+  });
+
+  document.getElementById('stop-btn').addEventListener('click', async () => {
+    await fetch('/api/clock-out.php', { method: 'POST' });
+    await loadProfile(id);
   });
 }
 
@@ -39,5 +67,6 @@ function initLogout() {
   }
 
   initLogout();
+  initClockControls(me.id);
   await loadProfile(me.id);
 })();

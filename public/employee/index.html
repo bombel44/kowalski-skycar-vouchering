@@ -16,7 +16,11 @@
     <section class="card">
       <p><strong>Username:</strong> <span id="profile-username"></span></p>
       <p><strong>Current hourly rate:</strong> <span id="profile-rate"></span></p>
-      <!-- Hours worked, Start/Stop tracking, and earnings arrive in a later change. -->
+      <p><strong>Hours today:</strong> <span id="hours-today"></span></p>
+      <p><strong>Earnings today:</strong> <span id="earnings-today"></span></p>
+      <p id="clocked-in-since"></p>
+      <button type="button" id="start-btn">Start</button>
+      <button type="button" class="danger" id="stop-btn" hidden>Stop</button>
     </section>
   </main>
   <script type="module" src="app.js"></script>
