@@ -9,7 +9,7 @@ main_goal: quality
 top_blocker: decisions
 milestone_id: time-tracking-and-payroll
 milestone_seq: 1
-milestone_status: open
+milestone_status: done
 ---
 
 # Roadmap: Kowalski Skycar Vouchering
@@ -20,7 +20,7 @@ milestone_status: open
 
 ## Milestone
 
-**M-1: Time tracking and payroll calculation** — Status: open
+**M-1: Time tracking and payroll calculation** — Status: done
 
 - **Intent:** Deliver the core time-tracking and earnings-calculation loop — employee Start/Stop sessions, computed hours/earnings for the employee, and the admin's cross-employee payroll review — on top of the identity/roles foundation already shipped.
 - **Source materials:** `context/foundation/prd.md` (v1)
@@ -136,7 +136,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 ## Milestone History
 
-(Empty — this is the first milestone.)
+- **M-1: Time tracking and payroll calculation** (`time-tracking-and-payroll`) — closed 2026-12-02. Employee Start/Stop session tracking, employee-side week/month totals, and the admin's cross-employee payroll review all shipped and archived.
 
 ## Done
 
