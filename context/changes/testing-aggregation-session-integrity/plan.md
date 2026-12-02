@@ -419,9 +419,9 @@ under `tests/`.
 
 #### Automated
 
-- [ ] 3.1 `php tests/run.php` exits 0 and reports all session-integrity cases passing alongside Phases 1–2
-- [ ] 3.2 `php -l tests/Integration/session-integrity.php` reports no syntax errors
+- [x] 3.1 `php tests/run.php` exits 0 and reports all session-integrity cases passing alongside Phases 1–2 — 4235d4e
+- [x] 3.2 `php -l tests/Integration/session-integrity.php` reports no syntax errors — 4235d4e
 
 #### Manual
 
-- [ ] 3.3 Row counts in `users`/`employee_rates`/`work_sessions` are unchanged before/after running the full suite
+- [x] 3.3 Row counts in `users`/`employee_rates`/`work_sessions` are unchanged before/after running the full suite — 4235d4e
