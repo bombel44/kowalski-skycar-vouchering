@@ -31,7 +31,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     }
 
     $hourlyRate = current_rate($pdo, (int) $user['id']);
-    $summary = todays_summary($pdo, (int) $user['id'], $hourlyRate);
+    $active = active_session($pdo, (int) $user['id']);
+
+    [$dayStart, $dayEnd] = current_day_bounds();
+    [$weekStart, $weekEnd] = current_week_bounds();
+    [$monthStart, $monthEnd] = current_month_bounds();
+
+    $today = period_hours_and_earnings($pdo, (int) $user['id'], $hourlyRate, $dayStart, $dayEnd, $active);
+    $week = period_hours_and_earnings($pdo, (int) $user['id'], $hourlyRate, $weekStart, $weekEnd, $active);
+    $month = period_hours_and_earnings($pdo, (int) $user['id'], $hourlyRate, $monthStart, $monthEnd, $active);
 
     json_response([
         'id' => (int) $user['id'],
@@ -39,9 +47,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         'role' => $user['role'],
         'active' => (bool) $user['active'],
         'current_hourly_rate' => $hourlyRate,
-        'hours_today' => $summary['hours_today'],
-        'earnings_today' => $summary['earnings_today'],
-        'clocked_in_since' => $summary['clocked_in_since'],
+        'hours_today' => $today['hours'],
+        'earnings_today' => $today['earnings'],
+        'hours_week' => $week['hours'],
+        'earnings_week' => $week['earnings'],
+        'hours_month' => $month['hours'],
+        'earnings_month' => $month['earnings'],
+        'clocked_in_since' => $active['started_at'] ?? null,
     ]);
 }
 

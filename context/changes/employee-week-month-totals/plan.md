@@ -206,25 +206,25 @@ None — no schema changes. This plan only adds read logic over `work_sessions` 
 
 #### Automated
 
-- [x] 1.1 `php -l` passes on src/sessions.php
+- [x] 1.1 `php -l` passes on src/sessions.php — 9970c1f
 
 #### Manual
 
-- [x] 1.2 Per-session historical rate blending verified against a test employee with a mid-period rate change
-- [x] 1.3 `current_week_bounds()` returns the correct Monday-start range for a known date
-- [x] 1.4 A week-boundary-straddling session attributes entirely to the week containing Monday's date
-- [x] 1.5 period_hours_and_earnings() with current_day_bounds() matches todays_summary()'s old output for the same data (regression check)
+- [x] 1.2 Per-session historical rate blending verified against a test employee with a mid-period rate change — 9970c1f
+- [x] 1.3 `current_week_bounds()` returns the correct Monday-start range for a known date — 9970c1f
+- [x] 1.4 A week-boundary-straddling session attributes entirely to the week containing Monday's date — 9970c1f
+- [x] 1.5 period_hours_and_earnings() with current_day_bounds() matches todays_summary()'s old output for the same data (regression check) — 9970c1f
 
 ### Phase 2: API endpoint
 
 #### Automated
 
-- [ ] 2.1 `php -l` passes on employee.php
-- [ ] 2.2 curl sequence confirms hours_week/earnings_week/hours_month/earnings_month present and hours_today/clocked_in_since behave identically to before
+- [x] 2.1 `php -l` passes on employee.php
+- [x] 2.2 curl sequence confirms hours_week/earnings_week/hours_month/earnings_month present and hours_today/clocked_in_since behave identically to before
 
 #### Manual
 
-- [ ] 2.3 earnings_week and earnings_month correctly blend per-session historical rates, not hours * current_hourly_rate
+- [x] 2.3 earnings_week and earnings_month correctly blend per-session historical rates, not hours * current_hourly_rate
 
 ### Phase 3: Frontend
 
