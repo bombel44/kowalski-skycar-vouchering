@@ -44,7 +44,7 @@ A car service workshop has no existing process for tracking employee hours or ca
 | F-01 | auth-and-users                | (foundation) admin/employee identity, roles, and forward-only rate history exist and are enforced | —              | FR-001, FR-002, FR-006, FR-010, FR-012 | done     |
 | S-01 | work-session-tracking         | Employee clicks Start/Stop and immediately sees today's computed hours and earnings | F-01           | US-01, FR-007, FR-008, FR-009, FR-011 | done |
 | S-02 | employee-week-month-totals    | Employee sees their own hours and earnings totals for the current week and month    | S-01           | FR-009, FR-011                     | done |
-| S-03 | admin-payroll-review          | Admin sees, for every employee, the daily work log, daily hour totals, and day/week/month earnings | S-01, S-02     | US-02, FR-003, FR-004, FR-005      | proposed |
+| S-03 | admin-payroll-review          | Admin sees, for every employee, the daily work log, daily hour totals, and day/week/month earnings | S-01, S-02     | US-02, FR-003, FR-004, FR-005      | in-progress |
 
 ## Baseline
 
@@ -111,7 +111,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** This is literally the admin's payroll figure — a bug here produces wrong pay, the PRD's worst-case guardrail. Sequenced last, after S-01 and S-02 have already proven the per-employee computation, so this slice reuses already-verified math across every employee rather than inventing its own.
-- **Status:** proposed
+- **Status:** in-progress
 
 ## Backlog Handoff
 
