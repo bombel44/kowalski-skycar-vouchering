@@ -1,10 +1,10 @@
 ---
 change_id: employee-week-month-totals
 title: Employee week/month hours and earnings view
-status: impl_reviewed
+status: archived
 created: 2026-12-02
 updated: 2026-12-02
-archived_at: null
+archived_at: 2026-12-02T03:08:14Z
 ---
 
 ## Notes

@@ -43,7 +43,7 @@ A car service workshop has no existing process for tracking employee hours or ca
 | ---- | ----------------------------- | ----------------------------------------------------------------------------------- | -------------- | ---------------------------------- | -------- |
 | F-01 | auth-and-users                | (foundation) admin/employee identity, roles, and forward-only rate history exist and are enforced | —              | FR-001, FR-002, FR-006, FR-010, FR-012 | done     |
 | S-01 | work-session-tracking         | Employee clicks Start/Stop and immediately sees today's computed hours and earnings | F-01           | US-01, FR-007, FR-008, FR-009, FR-011 | done |
-| S-02 | employee-week-month-totals    | Employee sees their own hours and earnings totals for the current week and month    | S-01           | FR-009, FR-011                     | in-progress |
+| S-02 | employee-week-month-totals    | Employee sees their own hours and earnings totals for the current week and month    | S-01           | FR-009, FR-011                     | done |
 | S-03 | admin-payroll-review          | Admin sees, for every employee, the daily work log, daily hour totals, and day/week/month earnings | S-01, S-02     | US-02, FR-003, FR-004, FR-005      | proposed |
 
 ## Baseline
@@ -99,7 +99,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Unknowns:**
   - What day does the "week" start on for weekly aggregation (e.g. Monday vs. Sunday)? — Owner: user. Block: no (a reasonable default — ISO week, Monday start — can be assumed and corrected before this ships).
 - **Risk:** Extends S-01's daily computation to wider windows; low risk once the daily math is proven, but week/month boundary handling needs an explicit, consistent rule so S-03's cross-employee figures (which reuse this logic) don't drift.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-03: Admin reviews payroll for all employees
 
@@ -143,3 +143,4 @@ Foundations below assume these are present and do NOT re-scaffold them.
 (Empty — `/10x-archive` appends here when a change's Change ID matches a roadmap item. F-01 was archived before this roadmap existed; its `done` status above is recorded directly from verified git history, not backfilled here.)
 
 - **S-01: Employee tracks a work session and sees today's hours/earnings** — Archived 2026-12-02 → `context/archive/2026-12-02-work-session-tracking/`. Lesson: —.
+- **S-02: employee can see their own hours and earnings totals for the current week and the current month, not just today.** — Archived 2026-12-02 → `context/archive/2026-12-02-employee-week-month-totals/`. Lesson: —.
