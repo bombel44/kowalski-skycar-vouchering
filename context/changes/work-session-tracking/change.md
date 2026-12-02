@@ -1,7 +1,7 @@
 ---
 change_id: work-session-tracking
 title: Work session tracking
-status: implementing
+status: implemented
 created: 2026-12-02
 updated: 2026-12-02
 archived_at: null

@@ -258,8 +258,8 @@ Additive only — a new table, no changes to existing tables. No existing data t
 
 #### Manual
 
-- [x] 4.1 Start button shown when not clocked in
-- [x] 4.2 Clicking Start swaps to Stop and shows clocked-in-since time
-- [x] 4.3 Clicking Stop swaps back to Start and updates hours/earnings without reload
-- [x] 4.4 Reloading while clocked in preserves Stop button and correct clocked-in-since time
-- [x] 4.5 Usable at ~375px viewport width
+- [x] 4.1 Start button shown when not clocked in — ab17d9a
+- [x] 4.2 Clicking Start swaps to Stop and shows clocked-in-since time — ab17d9a
+- [x] 4.3 Clicking Stop swaps back to Start and updates hours/earnings without reload — ab17d9a
+- [x] 4.4 Reloading while clocked in preserves Stop button and correct clocked-in-since time — ab17d9a
+- [x] 4.5 Usable at ~375px viewport width — ab17d9a
