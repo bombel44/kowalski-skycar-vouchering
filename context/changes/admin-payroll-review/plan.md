@@ -254,21 +254,21 @@ None — no schema changes. This plan only adds read logic over `work_sessions` 
 
 #### Automated
 
-- [x] 2.1 `php -l` passes on both new files
-- [x] 2.2 `payroll-overview.php` returns 200/all employees for admin, 403 for non-admin
-- [x] 2.3 `payroll-log.php` returns 200/days for admin, 400 on bad id, 404 on missing id, 403 for non-admin
+- [x] 2.1 `php -l` passes on both new files — 555fba6
+- [x] 2.2 `payroll-overview.php` returns 200/all employees for admin, 403 for non-admin — 555fba6
+- [x] 2.3 `payroll-log.php` returns 200/days for admin, 400 on bad id, 404 on missing id, 403 for non-admin — 555fba6
 
 #### Manual
 
-- [x] 2.4 An employee with zero sessions this month appears in the overview with zeroed fields, not an error or missing row
-- [x] 2.5 `payroll-overview.php`'s per-employee figures match `employee.php?id=<id>` for the same employee
+- [x] 2.4 An employee with zero sessions this month appears in the overview with zeroed fields, not an error or missing row — 555fba6
+- [x] 2.5 `payroll-overview.php`'s per-employee figures match `employee.php?id=<id>` for the same employee — 555fba6
 
 ### Phase 3: Frontend
 
 #### Manual
 
-- [ ] 3.1 Payroll overview reachable from the Employees page and shows every employee including inactive ones
-- [ ] 3.2 Clicking an employee row shows their current-month daily log
-- [ ] 3.3 Clocking in and reloading shows today's figures grow consistently between admin and employee views
-- [ ] 3.4 A mid-month rate change is reflected correctly in the daily log after reload
-- [ ] 3.5 Usable at ~375px viewport width
+- [x] 3.1 Payroll overview reachable from the Employees page and shows every employee including inactive ones
+- [x] 3.2 Clicking an employee row shows their current-month daily log
+- [x] 3.3 Clocking in and reloading shows today's figures grow consistently between admin and employee views
+- [x] 3.4 A mid-month rate change is reflected correctly in the daily log after reload
+- [x] 3.5 Usable at ~375px viewport width

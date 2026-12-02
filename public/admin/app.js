@@ -140,6 +140,12 @@ function initLogout() {
   });
 }
 
+function initPayrollLink() {
+  document.getElementById('payroll-btn').addEventListener('click', () => {
+    window.location.href = 'payroll.html';
+  });
+}
+
 (async () => {
   if (!(await requireAdmin())) {
     return;
@@ -147,5 +153,6 @@ function initLogout() {
 
   initNewEmployeeForm();
   initLogout();
+  initPayrollLink();
   await loadEmployees();
 })();

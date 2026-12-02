@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kowalski Skycar Vouchering — Payroll</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <h1>Payroll</h1>
+      <button type="button" class="secondary" id="logout-btn">Log out</button>
+    </div>
+
+    <section class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Active</th>
+            <th>Current rate</th>
+            <th>Hours today</th>
+            <th>Earnings today</th>
+            <th>Hours week</th>
+            <th>Earnings week</th>
+            <th>Hours month</th>
+            <th>Earnings month</th>
+          </tr>
+        </thead>
+        <tbody id="overview-tbody"></tbody>
+      </table>
+    </section>
+
+    <section class="card table-wrap">
+      <h2 id="daily-log-heading">Daily log</h2>
+      <p id="daily-log-placeholder">Select an employee above to see their current-month daily log.</p>
+      <table id="daily-log-table" hidden>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Hours</th>
+            <th>Earnings</th>
+          </tr>
+        </thead>
+        <tbody id="daily-log-tbody"></tbody>
+      </table>
+    </section>
+  </main>
+  <script type="module" src="payroll.js"></script>
+</body>
+</html>
