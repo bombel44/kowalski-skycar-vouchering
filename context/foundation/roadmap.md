@@ -42,7 +42,7 @@ A car service workshop has no existing process for tracking employee hours or ca
 | ID   | Change ID                    | Outcome (user can …)                                                              | Prerequisites | PRD refs                          | Status   |
 | ---- | ----------------------------- | ----------------------------------------------------------------------------------- | -------------- | ---------------------------------- | -------- |
 | F-01 | auth-and-users                | (foundation) admin/employee identity, roles, and forward-only rate history exist and are enforced | —              | FR-001, FR-002, FR-006, FR-010, FR-012 | done     |
-| S-01 | work-session-tracking         | Employee clicks Start/Stop and immediately sees today's computed hours and earnings | F-01           | US-01, FR-007, FR-008, FR-009, FR-011 | in-progress |
+| S-01 | work-session-tracking         | Employee clicks Start/Stop and immediately sees today's computed hours and earnings | F-01           | US-01, FR-007, FR-008, FR-009, FR-011 | done |
 | S-02 | employee-week-month-totals    | Employee sees their own hours and earnings totals for the current week and month    | S-01           | FR-009, FR-011                     | proposed |
 | S-03 | admin-payroll-review          | Admin sees, for every employee, the daily work log, daily hour totals, and day/week/month earnings | S-01, S-02     | US-02, FR-003, FR-004, FR-005      | proposed |
 
@@ -86,7 +86,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Unknowns:**
   - Should double clock-in (two overlapping Start sessions, e.g. across tabs/devices) be explicitly prevented? — Owner: user. Block: no (PRD's FR-007/008 resolution already ships MVP without an explicit guard; this only decides whether a hardening pass is needed later — see Open Roadmap Questions).
 - **Risk:** This is the single biggest correctness risk in the product — the PRD's own guardrail says incorrect payroll numbers are worse than no app at all. Sequencing it first, alone, means any error in the hours/earnings math surfaces before S-02/S-03 build more logic on top of it.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-02: Employee sees own week/month hours and earnings
 
@@ -141,3 +141,5 @@ Foundations below assume these are present and do NOT re-scaffold them.
 ## Done
 
 (Empty — `/10x-archive` appends here when a change's Change ID matches a roadmap item. F-01 was archived before this roadmap existed; its `done` status above is recorded directly from verified git history, not backfilled here.)
+
+- **S-01: Employee tracks a work session and sees today's hours/earnings** — Archived 2026-12-02 → `context/archive/2026-12-02-work-session-tracking/`. Lesson: —.
