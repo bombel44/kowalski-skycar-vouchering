@@ -226,22 +226,22 @@ Additive only — a new table, no changes to existing tables. No existing data t
 
 #### Automated
 
-- [x] 1.1 Migration SQL applies cleanly against local MySQL 8.0
+- [x] 1.1 Migration SQL applies cleanly against local MySQL 8.0 — 6fef6e5
 
 #### Manual
 
-- [x] 1.2 `DESCRIBE` confirms table structure matches intent
+- [x] 1.2 `DESCRIBE` confirms table structure matches intent — 6fef6e5
 
 ### Phase 2: Shared PHP helpers
 
 #### Automated
 
-- [ ] 2.1 `php -l` passes on src/sessions.php
+- [x] 2.1 `php -l` passes on src/sessions.php
 
 #### Manual
 
-- [ ] 2.2 start_session()/stop_session() semantics verified against a test user (single row created, second start_session() returns null)
-- [ ] 2.3 Midnight-crossing session attributes hours only to the end day
+- [x] 2.2 start_session()/stop_session() semantics verified against a test user (single row created, second start_session() returns null)
+- [x] 2.3 Midnight-crossing session attributes hours only to the end day
 
 ### Phase 3: API endpoints
 
