@@ -66,7 +66,7 @@
   - Tradeoff: Still two independently-configured settings that must be kept in sync by convention — the next person to touch either file can silently reintroduce the bug.
   - Confidence: MEDIUM — fixes today's observed case but not the underlying fragility.
   - Blind spot: Haven't verified home.pl shared hosting permits setting MySQL session `time_zone` (some shared hosts restrict this).
-- **Decision**: PENDING
+- **Decision**: FIXED (Fix A, commit 8be5791 — `active_session()` now selects `UNIX_TIMESTAMP(started_at)` so MySQL converts its own stored value to a true Unix epoch directly, rather than round-tripping the naive DATETIME string through PHP's `strtotime()`. Re-verified with the same seeded-session regression that caught the bug: `hours_today` now correctly rises from 2.0 to ~2.0006 after a 2-second clock-in instead of dropping to ~1.0005.)
 
 ## Notes
 
