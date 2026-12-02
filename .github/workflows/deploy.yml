@@ -1,0 +1,57 @@
+name: Deploy to home.pl
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  lint:
+    name: PHP lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: php -l on every source file
+        run: find src public tests -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  deploy:
+    name: FTP deploy
+    needs: lint
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      # Mirrors the repo onto home.pl over FTP. dangerous-clean-slate stays
+      # false: config.php lives only on the host (gitignored, excluded
+      # below), so deleting anything missing from the local tree would wipe
+      # it on every deploy.
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          dangerous-clean-slate: false
+          exclude: |
+            .git*
+            .git*/**
+            .github/**
+            .claude/**
+            .idea/**
+            context/**
+            tests/**
+            *.md
+            .10x-cli.json
+            config.php
+            config.example.php
+            migrations/0003_seed_admin.sql
