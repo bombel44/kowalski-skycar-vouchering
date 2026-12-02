@@ -75,7 +75,7 @@ orchestrator updates Status as artifacts appear on disk.
 
 | # | Phase name | Goal (one line) | Risks covered | Test types | Status | Change folder |
 |---|---|---|---|---|---|---|
-| 1 | Critical-path aggregation & session integrity | Bootstrap a Composer-free test runner and prove the aggregation math and single-active-session invariant, the two highest-impact, zero-coverage risks | #1, #2 | integration | planned | `context/changes/testing-aggregation-session-integrity/` |
+| 1 | Critical-path aggregation & session integrity | Bootstrap a Composer-free test runner and prove the aggregation math and single-active-session invariant, the two highest-impact, zero-coverage risks | #1, #2 | integration | complete | `context/changes/testing-aggregation-session-integrity/` |
 | 2 | Boundary & rate-correctness hardening | Lock in day-boundary/timezone bucketing and forward-only rate application so they can't silently regress | #3, #5 | integration | not started | — |
 | 3 | Access-control & admin-view integration | Defend the cross-employee isolation guarantee and the admin payroll view's zero-session edge case at the HTTP/endpoint level | #4, #6 | integration/contract (HTTP-level) | not started | — |
 | 4 | Quality-gates wiring | Wire the test suite into CI so every PR runs it before auto-deploy-on-merge, closing the roadmap's parked CI gap | cross-cutting | gates | not started | — |
@@ -95,8 +95,8 @@ Minimal CI/CD" item already noted in `context/foundation/roadmap.md`.
 
 | Layer | Tool | Version | Notes |
 |---|---|---|---|
-| unit + integration | none yet — see Phase 1 | — | Tech-stack forbids Composer; Phase 1 must bootstrap via a Composer-free runner (e.g. a standalone PHPUnit `.phar`, or an equivalent lightweight PHP test runner) rather than the conventional Composer-installed PHPUnit |
-| DB fixtures | none yet — see Phase 1 | — | Raw PDO, no ORM/migrations tool beyond the numbered `.sql` files already in `migrations/`; integration tests will need a seeded test schema |
+| unit + integration | Custom dependency-free PHP runner (`tests/run.php` + `tests/support.php`) | n/a — hand-rolled, no package version | PHPUnit 9/10/11 all require the `dom`/`mbstring`/`xmlwriter` extensions; none are installed in this environment and installing them needs `sudo` (unavailable), so Phase 1 shipped a Composer-free custom runner instead of PHPUnit — see §6.2 |
+| DB fixtures | Per-test transaction rollback against the existing `kowalski_skycar` schema | — | The only local DB user (`kowalski`) lacks privilege to create a separate test schema; Phase 1 isolates via `BEGIN`/`ROLLBACK` per test (`run_test()` in `tests/support.php`) rather than a separate test DB |
 | API/HTTP-level testing | none yet — see Phase 3 | — | No framework test client exists (plain PHP endpoints); Phase 3 must pick a Composer-free way to drive HTTP requests against a local PHP server |
 | e2e | not planned | — | No rollout phase currently proposes browser-level e2e; the identified risks are all server-side logic/data risks, not UI-rendering risks |
 | CI | none yet — see Phase 4 | — | `tech-stack.md` names GitHub Actions auto-deploy-on-merge as intended; `.github/workflows/` does not exist yet |
@@ -124,11 +124,11 @@ the relevant rollout phase ships; before that, the sub-section reads
 
 ### 6.1 Adding a unit test
 
-- TBD — see §3 Phase 1 (bootstrap decision may favor integration-first given raw PDO/no-ORM; a unit-test pattern will be recorded if Phase 1 introduces one).
+- Not applicable. Phase 1 confirmed an integration-first approach: every business-logic function is a plain PDO function with no seam to unit-test in isolation from the database, so no unit-test pattern was introduced.
 
 ### 6.2 Adding an integration test
 
-- TBD — see §3 Phase 1 for the aggregation/session-integrity pattern (Risk #1, #2).
+- Add a case to the array returned by a file under `tests/Integration/` (or create a new file there) in the shape `'<descriptive name>' => function (PDO $pdo): void { ... }`. Each case runs inside its own DB transaction via `run_test()` (`tests/support.php`), which rolls back automatically — seed fixtures with `seed_employee()`/`seed_rate()`/`seed_closed_session()`/`seed_open_session()` (direct `INSERT`s; never `create_employee()`/`set_employee_rate()`, which open their own transaction and would conflict with the wrapping one). Assert with `assert_true()`/`assert_same()`/`assert_float_within()` (the last for anything derived from elapsed wall-clock time). Run the whole suite with `php tests/run.php`; it exits non-zero on any failure, and fails loudly on a duplicate test-case name rather than silently dropping one. Shipped in Phase 1 (`context/changes/testing-aggregation-session-integrity/`) — see `tests/Integration/aggregation.php` and `tests/Integration/session-integrity.php` for worked examples.
 
 ### 6.3 Adding an e2e test
 
@@ -144,7 +144,7 @@ the relevant rollout phase ships; before that, the sub-section reads
 
 ### 6.6 Per-rollout-phase notes
 
-(Empty — filled in as each rollout phase lands.)
+- **Phase 1** (`context/changes/testing-aggregation-session-integrity/`): PHPUnit 9/10/11 all require the `dom`/`mbstring`/`xmlwriter` PHP extensions; none are installed in this environment and installing them needs `sudo` (unavailable). Bootstrapped a dependency-free custom runner instead (`tests/run.php`, `tests/support.php`) — see §6.2. Isolation is per-test transaction rollback against the existing `kowalski_skycar` schema, not a separate test DB, since the only local DB user lacks schema-creation privilege. A real PHP(UTC)/MySQL(CET) timezone mismatch was found while seeding in-progress-session fixtures — worked around at the test-fixture level (seeding timestamps via MySQL's own `NOW() - INTERVAL`); it's Risk #3's concern (Phase 2), not fixed here.
 
 ## 7. What We Deliberately Don't Test
 
