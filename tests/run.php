@@ -18,6 +18,11 @@ foreach ($testFiles as $testFile) {
     $fileCases = require $testFile;
 
     foreach ($fileCases as $name => $fn) {
+        if (isset($cases[$name])) {
+            fwrite(STDERR, "Duplicate test case name: \"{$name}\" (in {$testFile})\n");
+            exit(1);
+        }
+
         $cases[$name] = $fn;
     }
 }

@@ -1,8 +1,9 @@
 <?php
-// Proves the isolation guarantee itself — before any risk-specific test
-// relies on it — that a row inserted during a test is visible within that
-// test's own transaction, and gone from the shared database once the
-// transaction is rolled back.
+// Proves the isolation guarantee itself: a row inserted during a test is
+// visible within that test's own transaction and gone once it rolls back.
+// Every test gets its own independent transaction via run_test(), so this
+// doesn't need to run before any other test — isolation holds per-test,
+// not by run order.
 
 return [
     'harness isolates seeded rows via transaction rollback' => function (PDO $pdo): void {

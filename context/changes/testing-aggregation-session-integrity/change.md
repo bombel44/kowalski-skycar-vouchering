@@ -1,7 +1,7 @@
 ---
 change_id: testing-aggregation-session-integrity
 title: Testing aggregation session integrity
-status: implemented
+status: impl_reviewed
 created: 2026-12-02
 updated: 2026-12-02
 archived_at: null

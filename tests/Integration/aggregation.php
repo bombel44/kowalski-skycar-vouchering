@@ -50,40 +50,37 @@ return [
 
     'period_hours_and_earnings: prices each session at the rate in effect at its own ended_at, not the current rate' => function (PDO $pdo): void {
         $userId = seed_employee($pdo);
-        [$monthStart, $monthEnd] = current_month_bounds();
 
-        $monthStartTs = strtotime($monthStart);
-        $now = time();
-        $span = $now - $monthStartTs; // seconds between month start and "now"
-
-        // Place the rate change and both sessions as fractions of the
-        // elapsed month-to-date span, so this stays inside the current
-        // month no matter what day of the month the suite runs on.
         $oldRate = 30.0;
         $newRate = 50.0;
-        $rateChangeAt = $monthStartTs + (int) ($span * 0.5);
 
-        seed_rate($pdo, $userId, $oldRate, date('Y-m-d H:i:s', $monthStartTs));
-        seed_rate($pdo, $userId, $newRate, date('Y-m-d H:i:s', $rateChangeAt));
+        // Self-contained window of fixed relative-day offsets (same pattern
+        // as the daily_hours_and_earnings() case below) rather than anchoring
+        // to current_month_bounds() — immune to the month-rollover flake
+        // window a "now minus month start" fraction would have near midnight
+        // on the 1st.
+        $windowStart = date('Y-m-d H:i:s', strtotime('-11 days'));
+        $windowEnd = date('Y-m-d H:i:s', strtotime('+1 day'));
 
-        // Session A: 1 hour, ending shortly before the rate change (still
-        // priced at oldRate).
-        $sessionAEnd = $rateChangeAt - 300; // 5 minutes before the change
-        $sessionAStart = $sessionAEnd - 3600;
-        seed_closed_session($pdo, $userId, date('Y-m-d H:i:s', $sessionAStart), date('Y-m-d H:i:s', $sessionAEnd));
+        seed_rate($pdo, $userId, $oldRate, date('Y-m-d H:i:s', strtotime('-10 days')));
+        seed_rate($pdo, $userId, $newRate, date('Y-m-d H:i:s', strtotime('-5 days')));
 
-        // Session B: 1 hour, ending shortly before "now" (after the rate
-        // change, priced at newRate).
-        $sessionBEnd = $now - 300;
-        $sessionBStart = $sessionBEnd - 3600;
-        seed_closed_session($pdo, $userId, date('Y-m-d H:i:s', $sessionBStart), date('Y-m-d H:i:s', $sessionBEnd));
+        // Session A: 1 hour, ending before the rate change (priced at oldRate).
+        $sessionAEnd = date('Y-m-d H:i:s', strtotime('-6 days'));
+        $sessionAStart = date('Y-m-d H:i:s', strtotime('-6 days -1 hour'));
+        seed_closed_session($pdo, $userId, $sessionAStart, $sessionAEnd);
+
+        // Session B: 1 hour, ending after the rate change (priced at newRate).
+        $sessionBEnd = date('Y-m-d H:i:s', strtotime('-1 day'));
+        $sessionBStart = date('Y-m-d H:i:s', strtotime('-1 day -1 hour'));
+        seed_closed_session($pdo, $userId, $sessionBStart, $sessionBEnd);
 
         $hoursA = 1.0;
         $hoursB = 1.0;
         $expectedEarnings = $hoursA * $oldRate + $hoursB * $newRate;
         $wrongEarnings = ($hoursA + $hoursB) * $newRate;
 
-        $result = period_hours_and_earnings($pdo, $userId, $newRate, $monthStart, $monthEnd, null);
+        $result = period_hours_and_earnings($pdo, $userId, $newRate, $windowStart, $windowEnd, null);
 
         assert_float_within($hoursA + $hoursB, $result['hours'], 0.001, 'total hours');
         assert_float_within($expectedEarnings, $result['earnings'], 0.001, 'per-session historical-rate earnings');
