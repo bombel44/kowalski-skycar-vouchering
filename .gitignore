@@ -27,6 +27,9 @@ out/
 .claude/settings.local.json
 .claude/projects/
 
+# Local scratch output (e.g. manual-deploy packages) — never tracked
+/tmp/
+
 # OS & editor temporary files
 .DS_Store
 Thumbs.db
