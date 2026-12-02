@@ -108,6 +108,98 @@ function period_hours_and_earnings(
     ];
 }
 
+function employee_summary(PDO $pdo, int $userId, ?float $currentHourlyRate, ?array $activeSession): array
+{
+    [$dayStart, $dayEnd] = current_day_bounds();
+    [$weekStart, $weekEnd] = current_week_bounds();
+    [$monthStart, $monthEnd] = current_month_bounds();
+
+    $today = period_hours_and_earnings($pdo, $userId, $currentHourlyRate, $dayStart, $dayEnd, $activeSession);
+    $week = period_hours_and_earnings($pdo, $userId, $currentHourlyRate, $weekStart, $weekEnd, $activeSession);
+    $month = period_hours_and_earnings($pdo, $userId, $currentHourlyRate, $monthStart, $monthEnd, $activeSession);
+
+    return [
+        'hours_today' => $today['hours'],
+        'earnings_today' => $today['earnings'],
+        'hours_week' => $week['hours'],
+        'earnings_week' => $week['earnings'],
+        'hours_month' => $month['hours'],
+        'earnings_month' => $month['earnings'],
+        'clocked_in_since' => $activeSession['started_at'] ?? null,
+    ];
+}
+
+function daily_hours_and_earnings(
+    PDO $pdo,
+    int $userId,
+    ?float $currentHourlyRate,
+    string $start,
+    string $end,
+    ?array $activeSession
+): array {
+    $stmt = $pdo->prepare(
+        'SELECT
+            DATE(ws.ended_at) AS day,
+            SUM(TIMESTAMPDIFF(SECOND, ws.started_at, ws.ended_at)) / 3600.0 AS hours,
+            SUM(
+                TIMESTAMPDIFF(SECOND, ws.started_at, ws.ended_at) / 3600.0 *
+                (SELECT er.hourly_rate FROM employee_rates er
+                 WHERE er.user_id = ws.user_id AND er.effective_from <= ws.ended_at
+                 ORDER BY er.effective_from DESC LIMIT 1)
+            ) AS earnings
+         FROM work_sessions ws
+         WHERE ws.user_id = ? AND ws.ended_at IS NOT NULL AND ws.ended_at >= ? AND ws.ended_at < ?
+         GROUP BY DATE(ws.ended_at)'
+    );
+    $stmt->execute([$userId, $start, $end]);
+    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $days = [];
+
+    foreach ($rows as $row) {
+        $days[$row['day']] = [
+            'date' => $row['day'],
+            'hours' => (float) $row['hours'],
+            'earnings' => $currentHourlyRate !== null
+                ? ($row['earnings'] !== null ? (float) $row['earnings'] : 0.0)
+                : null,
+        ];
+    }
+
+    if ($activeSession !== null) {
+        $now = time();
+        // $start/$end are PHP-local window-boundary strings produced by
+        // current_month_bounds() via PHP's own date()/strtotime(), so
+        // strtotime() here is safe — only the active session's own
+        // started_at must come from UNIX_TIMESTAMP() via active_session().
+        $startTs = strtotime($start);
+        $endTs = strtotime($end);
+
+        if ($now >= $startTs && $now < $endTs) {
+            $todayKey = date('Y-m-d');
+            $elapsedHours = ($now - (int) $activeSession['started_at_unix']) / 3600.0;
+
+            if (!isset($days[$todayKey])) {
+                $days[$todayKey] = [
+                    'date' => $todayKey,
+                    'hours' => 0.0,
+                    'earnings' => $currentHourlyRate !== null ? 0.0 : null,
+                ];
+            }
+
+            $days[$todayKey]['hours'] += $elapsedHours;
+
+            if ($currentHourlyRate !== null) {
+                $days[$todayKey]['earnings'] += $elapsedHours * $currentHourlyRate;
+            }
+        }
+    }
+
+    ksort($days);
+
+    return array_values($days);
+}
+
 function current_day_bounds(): array
 {
     $start = date('Y-m-d 00:00:00');
