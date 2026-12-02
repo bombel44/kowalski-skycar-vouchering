@@ -397,12 +397,12 @@ under `tests/`.
 
 #### Automated
 
-- [ ] 1.1 `php tests/run.php` exits 0 and reports 1/1 passed with only the smoke test present
-- [ ] 1.2 `php -l` reports no syntax errors on `tests/support.php`, `tests/run.php`, `tests/Integration/harness-smoke.php`
+- [x] 1.1 `php tests/run.php` exits 0 and reports 1/1 passed with only the smoke test present — 8f96df1
+- [x] 1.2 `php -l` reports no syntax errors on `tests/support.php`, `tests/run.php`, `tests/Integration/harness-smoke.php` — 8f96df1
 
 #### Manual
 
-- [ ] 1.3 Row counts in `users`/`employee_rates`/`work_sessions` are identical before and after running `php tests/run.php`
+- [x] 1.3 Row counts in `users`/`employee_rates`/`work_sessions` are identical before and after running `php tests/run.php` — 8f96df1
 
 ### Phase 2: Aggregation math tests (Risk #1)
 
