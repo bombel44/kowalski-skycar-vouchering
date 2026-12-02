@@ -70,9 +70,7 @@ function todays_summary(PDO $pdo, int $userId, ?float $hourlyRate): array
     if ($active !== null) {
         $clockedInSince = $active['started_at'];
 
-        $stmt = $pdo->prepare('SELECT TIMESTAMPDIFF(SECOND, ?, NOW()) / 3600.0');
-        $stmt->execute([$active['started_at']]);
-        $hoursToday += (float) $stmt->fetchColumn();
+        $hoursToday += (time() - strtotime($active['started_at'])) / 3600.0;
     }
 
     $earningsToday = $hourlyRate !== null ? $hoursToday * $hourlyRate : null;

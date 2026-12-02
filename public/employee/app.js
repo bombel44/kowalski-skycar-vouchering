@@ -23,14 +23,14 @@ async function loadProfile(id) {
   document.getElementById('profile-username').textContent = profile.username;
   document.getElementById('profile-rate').textContent = profile.current_hourly_rate ?? '—';
   document.getElementById('hours-today').textContent = profile.hours_today.toFixed(2);
-  document.getElementById('earnings-today').textContent = profile.earnings_today ?? '—';
+  document.getElementById('earnings-today').textContent = profile.earnings_today != null ? profile.earnings_today.toFixed(2) : '—';
 
   const clockedInSinceEl = document.getElementById('clocked-in-since');
   const startBtn = document.getElementById('start-btn');
   const stopBtn = document.getElementById('stop-btn');
 
   if (profile.clocked_in_since) {
-    clockedInSinceEl.textContent = `Clocked in since ${profile.clocked_in_since}`;
+    clockedInSinceEl.textContent = `Clocked in since ${profile.clocked_in_since.slice(11, 16)}`;
     startBtn.hidden = true;
     stopBtn.hidden = false;
   } else {
