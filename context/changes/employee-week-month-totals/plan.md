@@ -219,12 +219,12 @@ None — no schema changes. This plan only adds read logic over `work_sessions` 
 
 #### Automated
 
-- [x] 2.1 `php -l` passes on employee.php
-- [x] 2.2 curl sequence confirms hours_week/earnings_week/hours_month/earnings_month present and hours_today/clocked_in_since behave identically to before
+- [x] 2.1 `php -l` passes on employee.php — b39f328
+- [x] 2.2 curl sequence confirms hours_week/earnings_week/hours_month/earnings_month present and hours_today/clocked_in_since behave identically to before — b39f328
 
 #### Manual
 
-- [x] 2.3 earnings_week and earnings_month correctly blend per-session historical rates, not hours * current_hourly_rate
+- [x] 2.3 earnings_week and earnings_month correctly blend per-session historical rates, not hours * current_hourly_rate — b39f328
 
 ### Phase 3: Frontend
 
