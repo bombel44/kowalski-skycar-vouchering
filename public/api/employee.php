@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../src/bootstrap.php';
 require_once __DIR__ . '/../../src/http.php';
 require_once __DIR__ . '/../../src/session.php';
 require_once __DIR__ . '/../../src/db.php';
@@ -11,6 +12,10 @@ $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $caller = require_login();
+
+    if (!isset($_GET['id']) || !ctype_digit($_GET['id'])) {
+        json_response(['error' => 'id must be a positive integer'], 400);
+    }
 
     if ($caller['role'] !== 'admin' && $caller['id'] !== $id) {
         json_response(['error' => 'forbidden'], 403);
@@ -36,10 +41,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 if ($_SERVER['REQUEST_METHOD'] === 'PATCH') {
     require_role('admin');
 
+    if (!isset($_GET['id']) || !ctype_digit($_GET['id'])) {
+        json_response(['error' => 'id must be a positive integer'], 400);
+    }
+
     $input = json_input();
 
-    if (empty($input)) {
-        json_response(['error' => 'request body must not be empty'], 400);
+    if (!array_intersect_key($input, ['username' => 1, 'active' => 1, 'hourly_rate' => 1])) {
+        json_response(['error' => 'request body must include at least one of username, active, hourly_rate'], 400);
     }
 
     $stmt = $pdo->prepare('SELECT id, username FROM users WHERE id = ?');
@@ -51,20 +60,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'PATCH') {
     }
 
     if (isset($input['username'])) {
+        $newUsername = $input['username'];
+
+        if ($newUsername === '' || strlen($newUsername) > 50 || preg_match('/[\x00-\x1F\x7F]/', $newUsername)) {
+            json_response(['error' => 'username must be 1-50 characters with no control characters'], 400);
+        }
+
         $stmt = $pdo->prepare('SELECT id FROM users WHERE username = ? AND id != ?');
-        $stmt->execute([$input['username'], $id]);
+        $stmt->execute([$newUsername, $id]);
 
         if ($stmt->fetch() !== false) {
             json_response(['error' => 'username already exists'], 409);
         }
     }
 
-    if (isset($input['hourly_rate']) && (float) $input['hourly_rate'] <= 0) {
-        json_response(['error' => 'hourly_rate must be greater than 0'], 400);
+    if (isset($input['hourly_rate']) && ((float) $input['hourly_rate'] <= 0 || (float) $input['hourly_rate'] > 999999.99)) {
+        json_response(['error' => 'hourly_rate must be between 0 and 999999.99'], 400);
     }
 
     if (isset($input['username'])) {
-        rename_employee($pdo, $id, $input['username']);
+        try {
+            rename_employee($pdo, $id, $input['username']);
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') {
+                json_response(['error' => 'username already exists'], 409);
+            }
+
+            throw $e;
+        }
     }
 
     if (isset($input['active'])) {

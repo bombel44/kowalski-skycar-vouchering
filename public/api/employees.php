@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../src/bootstrap.php';
 require_once __DIR__ . '/../../src/http.php';
 require_once __DIR__ . '/../../src/session.php';
 require_once __DIR__ . '/../../src/db.php';
@@ -35,8 +36,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $input['password'] ?? '';
     $hourlyRate = isset($input['hourly_rate']) ? (float) $input['hourly_rate'] : 0;
 
-    if ($hourlyRate <= 0) {
-        json_response(['error' => 'hourly_rate must be greater than 0'], 400);
+    if ($username === '' || strlen($username) > 50 || preg_match('/[\x00-\x1F\x7F]/', $username)) {
+        json_response(['error' => 'username must be 1-50 characters with no control characters'], 400);
+    }
+
+    if ($password === '') {
+        json_response(['error' => 'password must not be empty'], 400);
+    }
+
+    if ($hourlyRate <= 0 || $hourlyRate > 999999.99) {
+        json_response(['error' => 'hourly_rate must be between 0 and 999999.99'], 400);
     }
 
     $stmt = $pdo->prepare('SELECT id FROM users WHERE username = ?');
@@ -46,7 +55,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         json_response(['error' => 'username already exists'], 409);
     }
 
-    $id = create_employee($pdo, $username, $password, $hourlyRate);
+    try {
+        $id = create_employee($pdo, $username, $password, $hourlyRate);
+    } catch (PDOException $e) {
+        if ($e->getCode() === '23000') {
+            json_response(['error' => 'username already exists'], 409);
+        }
+
+        throw $e;
+    }
 
     json_response(['id' => $id, 'username' => $username], 201);
 }

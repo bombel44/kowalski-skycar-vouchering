@@ -31,10 +31,10 @@ This stack intentionally fails 2 of 4 agent-friendly quality gates (no framework
 
 ## Known open decisions
 
-From `context/foundation/prd.md` § Open Questions — not yet resolved, don't resolve them silently in an implementation:
+From `context/foundation/prd.md` § Open Questions:
 
-1. Does an hourly-rate change apply retroactively (current behavior: plain overwrite) or only going forward?
-2. Should double clock-in (overlapping Start sessions across tabs/devices) be explicitly prevented?
+1. ~~Does an hourly-rate change apply retroactively or only going forward?~~ Resolved by `auth-and-users`: forward-only, via an insert-only `employee_rates` history table — see `context/foundation/prd.md` § Open Questions.
+2. Should double clock-in (overlapping Start sessions across tabs/devices) be explicitly prevented? — not yet resolved, don't resolve silently in an implementation.
 
 ## Where to look
 

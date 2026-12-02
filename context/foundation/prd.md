@@ -122,10 +122,10 @@ Employees can only view and track their own records — no cross-employee visibi
 
 - No multi-workshop / multi-tenant support — this app serves one car workshop only, not multiple independent businesses.
 - No payroll approval/lock workflow — the app shows computed earnings; it does not implement a formal approve-and-lock process.
-- No rate-history / effective-dating — a rate change overwrites the current rate; there is no historical record of what rate applied on a past date (relates to Open Question 1).
+- No rate-history / effective-dating **UI or endpoint** — history is stored (see Open Question 1's resolution) but only the current rate is ever surfaced; there is no feature to browse past rate values or effective dates.
 - No break/pause tracking beyond separate sessions — breaks are not a first-class concept; an employee just stops and starts a new session.
 
 ## Open Questions
 
-1. **Does a rate change apply retroactively or only going forward?** Raised during FR-002's Socratic round; deferred for MVP (plain overwrite). Owner: user. By: before implementation of FR-002.
+1. ~~**Does a rate change apply retroactively or only going forward?**~~ Resolved by `auth-and-users`: forward-only. Every rate change is stored as a new, timestamped `employee_rates` row (never an overwrite); `current_rate()` anchors on `effective_from <= NOW()`, so only the latest already-effective rate is ever surfaced — past rates are retained but not exposed through any UI or endpoint.
 2. **Should double clock-in (two overlapping Start sessions, e.g. across tabs/devices) be explicitly prevented?** Raised during FR-007/008's Socratic round; deferred for MVP. Owner: user. By: before implementation of FR-007/008.

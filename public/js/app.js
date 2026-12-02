@@ -42,5 +42,7 @@ function initLoginForm() {
   });
 }
 
-checkSession();
-initLoginForm();
+(async () => {
+  await checkSession();
+  initLoginForm();
+})();

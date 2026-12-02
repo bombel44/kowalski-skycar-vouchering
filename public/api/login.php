@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../src/bootstrap.php';
 require_once __DIR__ . '/../../src/http.php';
 require_once __DIR__ . '/../../src/session.php';
 require_once __DIR__ . '/../../src/db.php';
@@ -13,6 +14,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $input = json_input();
 $username = $input['username'] ?? '';
 $password = $input['password'] ?? '';
+
+if (!is_string($username) || !is_string($password)) {
+    json_response(['error' => 'invalid request body'], 400);
+}
 
 $user = verify_login(get_pdo(), $username, $password);
 
