@@ -3,6 +3,13 @@
 // files stay thin dispatch scripts. All SQL uses PDO prepared statements
 // with bound parameters; no string interpolation into SQL, no ORM.
 
+// Shared correlated subquery: the hourly rate in effect as of a session's
+// own ended_at, not the employee's current rate. Interpolated verbatim
+// into query strings below (a static SQL fragment, not user input).
+const RATE_AT_SESSION_END_SQL = '(SELECT er.hourly_rate FROM employee_rates er
+                 WHERE er.user_id = ws.user_id AND er.effective_from <= ws.ended_at
+                 ORDER BY er.effective_from DESC LIMIT 1)';
+
 function active_session(PDO $pdo, int $userId): ?array
 {
     $stmt = $pdo->prepare(
@@ -68,9 +75,7 @@ function period_hours_and_earnings(
             COALESCE(SUM(TIMESTAMPDIFF(SECOND, started_at, ended_at)), 0) / 3600.0 AS hours,
             SUM(
                 TIMESTAMPDIFF(SECOND, started_at, ended_at) / 3600.0 *
-                (SELECT er.hourly_rate FROM employee_rates er
-                 WHERE er.user_id = ws.user_id AND er.effective_from <= ws.ended_at
-                 ORDER BY er.effective_from DESC LIMIT 1)
+                ' . RATE_AT_SESSION_END_SQL . '
             ) AS earnings
          FROM work_sessions ws
          WHERE ws.user_id = ? AND ws.ended_at IS NOT NULL AND ws.ended_at >= ? AND ws.ended_at < ?'
@@ -129,6 +134,14 @@ function employee_summary(PDO $pdo, int $userId, ?float $currentHourlyRate, ?arr
     ];
 }
 
+function employee_payroll_data(PDO $pdo, int $userId): array
+{
+    $currentHourlyRate = current_rate($pdo, $userId);
+    $active = active_session($pdo, $userId);
+
+    return ['current_hourly_rate' => $currentHourlyRate] + employee_summary($pdo, $userId, $currentHourlyRate, $active);
+}
+
 function daily_hours_and_earnings(
     PDO $pdo,
     int $userId,
@@ -143,9 +156,7 @@ function daily_hours_and_earnings(
             SUM(TIMESTAMPDIFF(SECOND, ws.started_at, ws.ended_at)) / 3600.0 AS hours,
             SUM(
                 TIMESTAMPDIFF(SECOND, ws.started_at, ws.ended_at) / 3600.0 *
-                (SELECT er.hourly_rate FROM employee_rates er
-                 WHERE er.user_id = ws.user_id AND er.effective_from <= ws.ended_at
-                 ORDER BY er.effective_from DESC LIMIT 1)
+                ' . RATE_AT_SESSION_END_SQL . '
             ) AS earnings
          FROM work_sessions ws
          WHERE ws.user_id = ? AND ws.ended_at IS NOT NULL AND ws.ended_at >= ? AND ws.ended_at < ?
@@ -168,15 +179,13 @@ function daily_hours_and_earnings(
 
     if ($activeSession !== null) {
         $now = time();
-        // $start/$end are PHP-local window-boundary strings produced by
-        // current_month_bounds() via PHP's own date()/strtotime(), so
-        // strtotime() here is safe — only the active session's own
-        // started_at must come from UNIX_TIMESTAMP() via active_session().
-        $startTs = strtotime($start);
-        $endTs = strtotime($end);
+        $todayKey = date('Y-m-d');
 
-        if ($now >= $startTs && $now < $endTs) {
-            $todayKey = date('Y-m-d');
+        // Compare calendar dates directly instead of converting $start/$end
+        // via strtotime() — this keeps the check correct regardless of where
+        // a caller sourced the boundary strings from, with no assumption to
+        // uphold about their timezone frame.
+        if ($todayKey >= substr($start, 0, 10) && $todayKey < substr($end, 0, 10)) {
             $elapsedHours = ($now - (int) $activeSession['started_at_unix']) / 3600.0;
 
             if (!isset($days[$todayKey])) {

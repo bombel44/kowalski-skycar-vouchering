@@ -30,24 +30,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         json_response(['error' => 'not found'], 404);
     }
 
-    $hourlyRate = current_rate($pdo, (int) $user['id']);
-    $active = active_session($pdo, (int) $user['id']);
-
-    $summary = employee_summary($pdo, (int) $user['id'], $hourlyRate, $active);
+    $payroll = employee_payroll_data($pdo, (int) $user['id']);
 
     json_response([
         'id' => (int) $user['id'],
         'username' => $user['username'],
         'role' => $user['role'],
         'active' => (bool) $user['active'],
-        'current_hourly_rate' => $hourlyRate,
-        'hours_today' => $summary['hours_today'],
-        'earnings_today' => $summary['earnings_today'],
-        'hours_week' => $summary['hours_week'],
-        'earnings_week' => $summary['earnings_week'],
-        'hours_month' => $summary['hours_month'],
-        'earnings_month' => $summary['earnings_month'],
-        'clocked_in_since' => $summary['clocked_in_since'],
+        'current_hourly_rate' => $payroll['current_hourly_rate'],
+        'hours_today' => $payroll['hours_today'],
+        'earnings_today' => $payroll['earnings_today'],
+        'hours_week' => $payroll['hours_week'],
+        'earnings_week' => $payroll['earnings_week'],
+        'hours_month' => $payroll['hours_month'],
+        'earnings_month' => $payroll['earnings_month'],
+        'clocked_in_since' => $payroll['clocked_in_since'],
     ]);
 }
 

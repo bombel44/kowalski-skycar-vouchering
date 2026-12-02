@@ -19,22 +19,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
     $overview = array_map(function (array $row) use ($pdo) {
         $userId = (int) $row['id'];
-        $hourlyRate = current_rate($pdo, $userId);
-        $active = active_session($pdo, $userId);
-        $summary = employee_summary($pdo, $userId, $hourlyRate, $active);
+        $payroll = employee_payroll_data($pdo, $userId);
 
         return [
             'id' => $userId,
             'username' => $row['username'],
             'active' => (bool) $row['active'],
-            'current_hourly_rate' => $hourlyRate,
-            'hours_today' => $summary['hours_today'],
-            'earnings_today' => $summary['earnings_today'],
-            'hours_week' => $summary['hours_week'],
-            'earnings_week' => $summary['earnings_week'],
-            'hours_month' => $summary['hours_month'],
-            'earnings_month' => $summary['earnings_month'],
-            'clocked_in_since' => $summary['clocked_in_since'],
+            'current_hourly_rate' => $payroll['current_hourly_rate'],
+            'hours_today' => $payroll['hours_today'],
+            'earnings_today' => $payroll['earnings_today'],
+            'hours_week' => $payroll['hours_week'],
+            'earnings_week' => $payroll['earnings_week'],
+            'hours_month' => $payroll['hours_month'],
+            'earnings_month' => $payroll['earnings_month'],
+            'clocked_in_since' => $payroll['clocked_in_since'],
         ];
     }, $rows);
 
