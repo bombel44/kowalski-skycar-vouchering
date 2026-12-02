@@ -236,23 +236,23 @@ Additive only — a new table, no changes to existing tables. No existing data t
 
 #### Automated
 
-- [x] 2.1 `php -l` passes on src/sessions.php
+- [x] 2.1 `php -l` passes on src/sessions.php — b7e0734
 
 #### Manual
 
-- [x] 2.2 start_session()/stop_session() semantics verified against a test user (single row created, second start_session() returns null)
-- [x] 2.3 Midnight-crossing session attributes hours only to the end day
+- [x] 2.2 start_session()/stop_session() semantics verified against a test user (single row created, second start_session() returns null) — b7e0734
+- [x] 2.3 Midnight-crossing session attributes hours only to the end day — b7e0734
 
 ### Phase 3: API endpoints
 
 #### Automated
 
-- [ ] 3.1 `php -l` passes on clock-in.php, clock-out.php, employee.php
-- [ ] 3.2 curl sequence confirms clock-in (201) → double clock-in (409) → employee.php reflects clocked_in_since/hours_today → clock-out (200) → double clock-out (200 no-op) → employee.php reflects cleared state
+- [x] 3.1 `php -l` passes on clock-in.php, clock-out.php, employee.php
+- [x] 3.2 curl sequence confirms clock-in (201) → double clock-in (409) → employee.php reflects clocked_in_since/hours_today → clock-out (200) → double clock-out (200 no-op) → employee.php reflects cleared state
 
 #### Manual
 
-- [ ] 3.3 earnings_today equals hours_today * current_hourly_rate via the same curl sequence
+- [x] 3.3 earnings_today equals hours_today * current_hourly_rate via the same curl sequence
 
 ### Phase 4: Frontend
 

@@ -4,6 +4,7 @@ require_once __DIR__ . '/../../src/http.php';
 require_once __DIR__ . '/../../src/session.php';
 require_once __DIR__ . '/../../src/db.php';
 require_once __DIR__ . '/../../src/auth.php';
+require_once __DIR__ . '/../../src/sessions.php';
 
 start_app_session();
 
@@ -29,12 +30,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         json_response(['error' => 'not found'], 404);
     }
 
+    $hourlyRate = current_rate($pdo, (int) $user['id']);
+    $summary = todays_summary($pdo, (int) $user['id'], $hourlyRate);
+
     json_response([
         'id' => (int) $user['id'],
         'username' => $user['username'],
         'role' => $user['role'],
         'active' => (bool) $user['active'],
-        'current_hourly_rate' => current_rate($pdo, (int) $user['id']),
+        'current_hourly_rate' => $hourlyRate,
+        'hours_today' => $summary['hours_today'],
+        'earnings_today' => $summary['earnings_today'],
+        'clocked_in_since' => $summary['clocked_in_since'],
     ]);
 }
 
