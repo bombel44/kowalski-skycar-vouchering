@@ -24,6 +24,10 @@ async function loadProfile(id) {
   document.getElementById('profile-rate').textContent = profile.current_hourly_rate ?? '—';
   document.getElementById('hours-today').textContent = profile.hours_today.toFixed(2);
   document.getElementById('earnings-today').textContent = profile.earnings_today != null ? profile.earnings_today.toFixed(2) : '—';
+  document.getElementById('hours-week').textContent = profile.hours_week.toFixed(2);
+  document.getElementById('earnings-week').textContent = profile.earnings_week != null ? profile.earnings_week.toFixed(2) : '—';
+  document.getElementById('hours-month').textContent = profile.hours_month.toFixed(2);
+  document.getElementById('earnings-month').textContent = profile.earnings_month != null ? profile.earnings_month.toFixed(2) : '—';
 
   const clockedInSinceEl = document.getElementById('clocked-in-since');
   const startBtn = document.getElementById('start-btn');
