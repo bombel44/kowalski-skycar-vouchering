@@ -54,30 +54,77 @@ function stop_session(PDO $pdo, int $userId): ?array
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
-function todays_summary(PDO $pdo, int $userId, ?float $hourlyRate): array
-{
+function period_hours_and_earnings(
+    PDO $pdo,
+    int $userId,
+    ?float $currentHourlyRate,
+    string $start,
+    string $end,
+    ?array $activeSession
+): array {
     $stmt = $pdo->prepare(
-        'SELECT COALESCE(SUM(TIMESTAMPDIFF(SECOND, started_at, ended_at)), 0) / 3600.0
-         FROM work_sessions
-         WHERE user_id = ? AND ended_at IS NOT NULL AND DATE(ended_at) = CURDATE()'
+        'SELECT
+            COALESCE(SUM(TIMESTAMPDIFF(SECOND, started_at, ended_at)), 0) / 3600.0 AS hours,
+            SUM(
+                TIMESTAMPDIFF(SECOND, started_at, ended_at) / 3600.0 *
+                (SELECT er.hourly_rate FROM employee_rates er
+                 WHERE er.user_id = ws.user_id AND er.effective_from <= ws.ended_at
+                 ORDER BY er.effective_from DESC LIMIT 1)
+            ) AS earnings
+         FROM work_sessions ws
+         WHERE ws.user_id = ? AND ws.ended_at IS NOT NULL AND ws.ended_at >= ? AND ws.ended_at < ?'
     );
-    $stmt->execute([$userId]);
-    $hoursToday = (float) $stmt->fetchColumn();
+    $stmt->execute([$userId, $start, $end]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    $active = active_session($pdo, $userId);
-    $clockedInSince = null;
+    $hours = (float) $row['hours'];
+    $earnings = $currentHourlyRate !== null
+        ? ($row['earnings'] !== null ? (float) $row['earnings'] : 0.0)
+        : null;
 
-    if ($active !== null) {
-        $clockedInSince = $active['started_at'];
+    if ($activeSession !== null) {
+        $now = time();
+        $activeStart = strtotime($activeSession['started_at']);
+        $startTs = strtotime($start);
+        $endTs = strtotime($end);
 
-        $hoursToday += (time() - strtotime($active['started_at'])) / 3600.0;
+        if ($now >= $startTs && $now < $endTs) {
+            $elapsedHours = ($now - $activeStart) / 3600.0;
+            $hours += $elapsedHours;
+
+            if ($currentHourlyRate !== null) {
+                $earnings += $elapsedHours * $currentHourlyRate;
+            }
+        }
     }
 
-    $earningsToday = $hourlyRate !== null ? $hoursToday * $hourlyRate : null;
-
     return [
-        'hours_today' => $hoursToday,
-        'earnings_today' => $earningsToday,
-        'clocked_in_since' => $clockedInSince,
+        'hours' => $hours,
+        'earnings' => $earnings,
     ];
+}
+
+function current_day_bounds(): array
+{
+    $start = date('Y-m-d 00:00:00');
+    $end = date('Y-m-d 00:00:00', strtotime($start . ' +1 day'));
+
+    return [$start, $end];
+}
+
+function current_week_bounds(): array
+{
+    $isoDow = (int) date('N');
+    $weekStart = date('Y-m-d 00:00:00', strtotime('-' . ($isoDow - 1) . ' days'));
+    $weekEnd = date('Y-m-d 00:00:00', strtotime($weekStart . ' +7 days'));
+
+    return [$weekStart, $weekEnd];
+}
+
+function current_month_bounds(): array
+{
+    $start = date('Y-m-01 00:00:00');
+    $end = date('Y-m-d 00:00:00', strtotime($start . ' +1 month'));
+
+    return [$start, $end];
 }
