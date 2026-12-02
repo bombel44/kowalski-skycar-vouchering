@@ -230,7 +230,7 @@ None — no schema changes. This plan only adds read logic over `work_sessions` 
 
 #### Manual
 
-- [x] 3.1 Today, week, and month hours/earnings all shown together
-- [x] 3.2 Clocking in/out updates all three windows consistently
-- [x] 3.3 A mid-period rate change is reflected correctly in week/month earnings after reload
-- [x] 3.4 Usable at ~375px viewport width
+- [x] 3.1 Today, week, and month hours/earnings all shown together — d273d8d
+- [x] 3.2 Clocking in/out updates all three windows consistently — d273d8d
+- [x] 3.3 A mid-period rate change is reflected correctly in week/month earnings after reload — d273d8d
+- [x] 3.4 Usable at ~375px viewport width — d273d8d
