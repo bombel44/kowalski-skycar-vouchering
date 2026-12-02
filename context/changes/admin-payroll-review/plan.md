@@ -241,27 +241,27 @@ None — no schema changes. This plan only adds read logic over `work_sessions` 
 
 #### Automated
 
-- [x] 1.1 `php -l` passes on `src/sessions.php` and `public/api/employee.php`
+- [x] 1.1 `php -l` passes on `src/sessions.php` and `public/api/employee.php` — 9a0907b
 
 #### Manual
 
-- [x] 1.2 `employee_summary()`'s output matches `employee.php`'s pre-refactor output exactly for the same stored sessions (regression check)
-- [x] 1.3 `daily_hours_and_earnings()` against a mid-month rate change returns per-day earnings reflecting each day's own rate
-- [x] 1.4 An active session with no closed sessions yet today produces a correctly-sorted synthesized "today" row
-- [x] 1.5 A test employee with zero sessions this month returns an empty list, not an error
+- [x] 1.2 `employee_summary()`'s output matches `employee.php`'s pre-refactor output exactly for the same stored sessions (regression check) — 9a0907b
+- [x] 1.3 `daily_hours_and_earnings()` against a mid-month rate change returns per-day earnings reflecting each day's own rate — 9a0907b
+- [x] 1.4 An active session with no closed sessions yet today produces a correctly-sorted synthesized "today" row — 9a0907b
+- [x] 1.5 A test employee with zero sessions this month returns an empty list, not an error — 9a0907b
 
 ### Phase 2: Admin API endpoints
 
 #### Automated
 
-- [ ] 2.1 `php -l` passes on both new files
-- [ ] 2.2 `payroll-overview.php` returns 200/all employees for admin, 403 for non-admin
-- [ ] 2.3 `payroll-log.php` returns 200/days for admin, 400 on bad id, 404 on missing id, 403 for non-admin
+- [x] 2.1 `php -l` passes on both new files
+- [x] 2.2 `payroll-overview.php` returns 200/all employees for admin, 403 for non-admin
+- [x] 2.3 `payroll-log.php` returns 200/days for admin, 400 on bad id, 404 on missing id, 403 for non-admin
 
 #### Manual
 
-- [ ] 2.4 An employee with zero sessions this month appears in the overview with zeroed fields, not an error or missing row
-- [ ] 2.5 `payroll-overview.php`'s per-employee figures match `employee.php?id=<id>` for the same employee
+- [x] 2.4 An employee with zero sessions this month appears in the overview with zeroed fields, not an error or missing row
+- [x] 2.5 `payroll-overview.php`'s per-employee figures match `employee.php?id=<id>` for the same employee
 
 ### Phase 3: Frontend
 
