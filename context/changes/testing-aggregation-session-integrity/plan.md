@@ -408,12 +408,12 @@ under `tests/`.
 
 #### Automated
 
-- [ ] 2.1 `php tests/run.php` exits 0 and reports all aggregation cases passing alongside the Phase 1 smoke test
-- [ ] 2.2 `php -l tests/Integration/aggregation.php` reports no syntax errors
+- [x] 2.1 `php tests/run.php` exits 0 and reports all aggregation cases passing alongside the Phase 1 smoke test — 1426950
+- [x] 2.2 `php -l tests/Integration/aggregation.php` reports no syntax errors — 1426950
 
 #### Manual
 
-- [ ] 2.3 Row counts in `users`/`employee_rates`/`work_sessions` are unchanged before/after running the suite
+- [x] 2.3 Row counts in `users`/`employee_rates`/`work_sessions` are unchanged before/after running the suite — 1426950
 
 ### Phase 3: Session integrity tests (Risk #2)
 
