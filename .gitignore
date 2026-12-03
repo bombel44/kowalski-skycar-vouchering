@@ -5,6 +5,11 @@ config.php
 *.local.php
 migrations/0003_seed_admin.sql
 
+# Session files written at runtime (storage/sessions/ itself must stay
+# tracked via .gitkeep — see src/session.php start_app_session())
+/storage/sessions/*
+!/storage/sessions/.gitkeep
+
 # PHP dependencies & local caches (if you add PHPUnit or Composer later)
 /vendor/
 composer.phar

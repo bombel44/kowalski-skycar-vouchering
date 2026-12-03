@@ -8,6 +8,21 @@ require_once __DIR__ . '/http.php';
 
 function start_app_session(): void
 {
+    // Shared hosts (home.pl included) sandbox each account with
+    // open_basedir, so PHP's default session.save_path (often outside the
+    // account's home dir) is silently unwritable: the cookie still gets
+    // set, but the session data behind it never persists, so every
+    // request after login looks logged-out. Force a writable path inside
+    // the account instead, resolved relative to this file so it works
+    // regardless of where the account root actually is on disk.
+    $sessionPath = __DIR__ . '/../storage/sessions';
+
+    if (!is_dir($sessionPath)) {
+        mkdir($sessionPath, 0700, true);
+    }
+
+    session_save_path($sessionPath);
+
     session_set_cookie_params([
         'httponly' => true,
         'samesite' => 'Lax',
